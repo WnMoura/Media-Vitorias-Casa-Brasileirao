@@ -4,6 +4,7 @@ import pandas as pd
 import os
 from driver_factory import get_driver
 from parser import extrair_estatisticas_campeao
+from visualizer import gerar_graficos
 
 ANOS = list(range(2014, 2026))
 URL_TEMPLATE = 'https://fbref.com/en/comps/24/{year}/{year}-Serie-A-Stats'
@@ -48,8 +49,13 @@ def main():
         # Pausa extra entre anos para evitar banimento de IP
         time.sleep(random.uniform(3, 5))
 
-    print("\n🚀 Processamento concluído! Verifique o arquivo:", ARQUIVO_SAIDA)
+    print("\n🚀 Coleta concluida!")
 
+    if os.path.exists(ARQUIVO_SAIDA):
+        print("📊 Gerando visualizações automáticas...")
+        gerar_graficos(ARQUIVO_SAIDA)
+    else:
+        print("Arquivo de dados nao existe! Portanto os Graficos nao foram gerados.")
 
 if __name__ == "__main__":
     main()
